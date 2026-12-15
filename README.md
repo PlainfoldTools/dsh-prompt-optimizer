@@ -27,9 +27,9 @@ DeepSeek Harness（DSH）的独立「提示词优化」插件（profile bundle�
   - `conversation.input.right`（会话开关）
   - `conversation.input.dock`（暂存确认框）
   - `settings.section`（设置页「提示词优化」）
-  - `ctx.conversation.registerSubmitInterceptor`（通用发送前拦截扩展点）
+  - 发送前拦截：在插件内包装共享 `ConversationController.sendSession`（不修改宿主源码或构建产物）
 
-> **核心扩展点说明**：DSH 上游 `v0.3.0-rc.2`（`3c8592f5`）的 `@deepseek-ai/dsh-client-ui-conversation` 尚未内置通用发送前拦截钩子，因此需要在 `@deepseek-ai/dsh-client-ui-conversation` 提供最小通用接口 `ctx.conversation.registerSubmitInterceptor(interceptor)`（无任何提示词优化业务逻辑）。若运行在缺少该接口的旧版宿主中，插件不会崩溃或篡改 DOM，会在设置页显示明确提示并保持原生发送不变。
+> **无宿主改动适配**：DSH 上游 `v0.3.0-rc.2` 的 `@deepseek-ai/dsh-client-ui-conversation` 没有公开的发送前拦截钩子。插件在 `src/submission-adapter.mjs` 里包装共享 `ConversationController.sendSession`：在 echo 与 `session.prompt()` 之前暂停发送，通过 `serializeDraftAttachments()` 读取附件，确认后按 `queue` 模式调用原方法且只提交一次，取消、会话中止或插件卸载时释放并恢复原方法。宿主缺少 `sendSession` 时插件不会崩溃或篡改 DOM，会在设置页显示提示并保持原生发送不变。
 
 ## 构建与测试
 

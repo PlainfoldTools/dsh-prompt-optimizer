@@ -71,7 +71,7 @@ const fakeCtx = {
     bind: () => key => key,
   },
   sessions: { binding: () => undefined, scope: () => undefined },
-  conversation: { registerSubmitInterceptor: () => () => {} },
+  conversation: { sendSession: async () => ({ kind: 'success' }) },
   remote: remoteObj,
   slots: {
     inject(_name, fn) { fn() },

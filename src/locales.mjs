@@ -27,7 +27,7 @@ export const zh = {
   saveError: '无法保存，请检查浏览器存储空间。',
   default: '模型默认值',
   catalogError: '无法加载模型列表',
-  unsupportedHost: '当前 DSH 客户端缺少 submit interceptor 扩展点（ctx.conversation.registerSubmitInterceptor），提示词优化无法拦截发送。请升级或应用配套核心接口。',
+  unsupportedHost: '当前 DSH 客户端缺少可用的发送拦截通道（ConversationController.sendSession），提示词优化无法拦截发送。请升级宿主或检查插件兼容性。',
 }
 
 export const en = {
@@ -52,7 +52,7 @@ export const en = {
   saveError: 'Could not save. Check browser storage.',
   default: 'Model default',
   catalogError: 'Could not load models',
-  unsupportedHost: 'This DSH client build lacks ctx.conversation.registerSubmitInterceptor; prompt optimization cannot intercept submissions.',
+  unsupportedHost: 'This DSH client build exposes no usable submit interception path (ConversationController.sendSession); prompt optimization cannot intercept submissions.',
 }
 
 export const ja = {

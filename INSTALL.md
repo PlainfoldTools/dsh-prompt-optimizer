@@ -4,7 +4,7 @@
 
 ## 前置条件
 
-- 支持通用发送前拦截扩展点（`ctx.conversation.registerSubmitInterceptor`）的 DSH 运行时（Node 24.x）
+- DSH 0.3.0-rc.2 或更新版本的 Web/Desktop 客户端（插件通过 `ConversationController.sendSession` 适配层拦截发送；宿主缺少该方法时功能停用并提示）
 - 已在 DSH 中配置至少一个可用模型
 
 ## 从 GitHub 安装（Web Profile）

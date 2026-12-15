@@ -4,7 +4,7 @@
  * Registers:
  * - Localized copy across DSH locales
  * - Scoped stylesheet
- * - Pre-submit interceptor on `ctx.conversation.registerSubmitInterceptor`
+ * - Pre-submit interceptor wrapping `ConversationController.sendSession`
  * - Composer toolbar switch (`conversation.input.right`)
  * - Staging / review card above composer (`conversation.input.dock`)
  * - Settings section (`settings.section`)
@@ -21,6 +21,7 @@ import { createPreferenceStore } from './preferences.mjs'
 import { createReviewDock } from './review-dock.js'
 import { createSettings } from './settings.js'
 import { installStyles } from './styles.mjs'
+import { installSubmitAdapter } from './submission-adapter.mjs'
 import { createToggle } from './toggle.js'
 
 /** Services required before this browser plugin applies. */
@@ -36,7 +37,6 @@ export function apply(ctx) {
 
   const t = ctx.locale.bind(LOCALE_NS)
   const store = createPreferenceStore()
-  const supported = typeof ctx.conversation?.registerSubmitInterceptor === 'function'
 
   const loadCatalog = async () => {
     const models = ctx.remote?.models
@@ -88,18 +88,15 @@ export function apply(ctx) {
     },
   })
 
-  ctx.effect(() => () => { controller.dispose() }, `${PLUGIN_ID}: controller`)
-
-  if (supported) {
-    ctx.effect(
-      () => ctx.conversation.registerSubmitInterceptor({
-        intercept: submission => controller.intercept(submission),
-      }),
-      `${PLUGIN_ID}: submit-interceptor`,
-    )
-  } else {
-    console.warn(`${PLUGIN_ID}: ctx.conversation.registerSubmitInterceptor is unavailable; submit interception is inactive.`)
-  }
+  const adapter = installSubmitAdapter({
+    ctx,
+    intercept: submission => controller.intercept(submission),
+  })
+  const supported = adapter.supported
+  ctx.effect(() => () => {
+    controller.dispose()
+    adapter.dispose()
+  }, `${PLUGIN_ID}: submit-interceptor`)
 
   ctx.slots.inject('conversation.input.right', () => ctx.slots.register({
     name: 'conversation.input.right',
