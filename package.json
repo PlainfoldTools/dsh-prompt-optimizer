@@ -1,0 +1,52 @@
+{
+  "name": "dsh-prompt-optimizer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "给 DeepSeek Harness 输入框提供发送前「提示词优化」独立插件：支持可编辑暂存确认、撤销、独立/跟随会话模型与推理强度、自动保存优化提示词、用户词库、同会话历史参考及视觉感知图片传递。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "prompt-optimizer",
+    "prompt-correction"
+  ],
+  "author": "PlainfoldTools",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PlainfoldTools/dsh-prompt-optimizer.git"
+  },
+  "homepage": "https://github.com/PlainfoldTools/dsh-prompt-optimizer#readme",
+  "bugs": {
+    "url": "https://github.com/PlainfoldTools/dsh-prompt-optimizer/issues"
+  },
+  "main": "./lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "INSTALL.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node ../../node_modules/tsdown/dist/run.mjs --config tsdown.config.mjs --config-loader native",
+    "test": "node test/smoke.mjs && node --test test/*.test.mjs"
+  }
+}
